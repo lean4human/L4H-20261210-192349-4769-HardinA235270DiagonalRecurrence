@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192349-4769-HardinA235270DiagonalRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $A(n)$ count the $(n+1)\\times(n+1)$ arrays $a=(a_{r,c})$ whose entries lie in $\\{0,1,2,3,4\\}$ and whose contiguous $2\\times2$ blocks all satisfy\n\n$$\n\\bigl|(a_{r,c}+a_{r+1,c+1})-(a_{r,c+1}+a_{r+1,c})\\bigr|=5\n\\qquad(1\\le r,c\\le n).\n$$\n\nDoes the following recurrence hold for every integer $n\\ge 1$?\n\n$$\n\\begin{aligned}\nA(n+11) &= A(n+10)+23A(n+9)-23A(n+8)\\\\\n        &\\quad -200A(n+7)+200A(n+6)+820A(n+5)-820A(n+4)\\\\\n        &\\quad -1584A(n+3)+1584A(n+2)+1152A(n+1)-1152A(n).\n\\end{aligned}\n$$",
+          "title": "Hardin’s order-11 recurrence conjecture for OEIS A235270",
+          "value": "The signed recurrence determines the counts for every larger square from the first eleven values."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $A(n)$ 为满足以下条件的 $(n+1)\\times(n+1)$ 方阵 $a=(a_{r,c})$ 的个数。每个元素都属于 $\\{0,1,2,3,4\\}$，且每个相邻的 $2\\times2$ 子块都满足\n\n$$\n\\bigl|(a_{r,c}+a_{r+1,c+1})-(a_{r,c+1}+a_{r+1,c})\\bigr|=5\n\\qquad(1\\le r,c\\le n).\n$$\n\n以下递推式是否对每个整数 $n\\ge 1$ 都成立？\n\n$$\n\\begin{aligned}\nA(n+11) &= A(n+10)+23A(n+9)-23A(n+8)\\\\\n        &\\quad -200A(n+7)+200A(n+6)+820A(n+5)-820A(n+4)\\\\\n        &\\quad -1584A(n+3)+1584A(n+2)+1152A(n+1)-1152A(n).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于 OEIS A235270 方阵计数的十一阶递推猜想",
+          "value": "这条带符号递推可以由前十一项确定所有更大方阵的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235270, FORMULA (%F), the sole line beginning “Empirical: a(n) = a(n-1) +23*a(n-2)”. NAME (%N) defines the squares, COMMENTS (%C) identifies the diagonal of A235280, and OFFSET (%O) is 1,1. In archived revision 7 these are lines 6, 4, 5 and 14, respectively.",
+        "path": "README.md",
+        "prior_credit": "The entry credits R. H. Hardin and is dated 5 January 2014. Revision 7 of 18 June 2022 records the recurrence as empirical. Its first publication date remains unverified. At TrureTuring commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, a235270_order11 proves the signed recurrence for the literal square count at every positive base index.",
+        "revision": "8598a4baa284b84d351c105aed258afe38c3f8ef",
+        "sha256": "79d38a91cf5a273c1b80542479e9c720e4e33c620708ff98c079fd2b95c69f5c"
+      },
+      "state": "preparing",
+      "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
+    }
+  }
 }
