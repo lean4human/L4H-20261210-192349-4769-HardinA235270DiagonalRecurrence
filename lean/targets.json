@@ -24,6 +24,30 @@
           "value": "这条带符号递推可以由前十一项确定所有更大方阵的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum base index is one. The next eleven indices complete the first window, ending at index twelve.",
+        "correspondence": {
+          "conclusion": "The square count eleven steps after each base index equals the signed linear combination of the preceding eleven counts given in the original formula.",
+          "correspondence": "The two coordinates index the same sized square, and integer absolute value captures the stated stress for all adjacent blocks. Moving the source left-hand argument eleven steps gives the frozen equality.",
+          "definitions": "Each square is a function on two equal coordinate sets with values from zero through four. The cardinality counts the functions satisfying the local block condition.",
+          "hypotheses": "Both block coordinates range over all admissible upper-left positions. Positive base indices delimit the recurrence.",
+          "reviewer": "site-review-p7FQc3QhKDOCEshU2SMTzQBmHF9R4N2mPz2q1o0H5Sw",
+          "scope": "The statement covers the square diagonal at every positive base index. The common-axis recurrence is a separate empirical claim cited for the computation history.",
+          "source_statement": "Review the sole empirical formula in Hardin’s OEIS entry A235270, together with its square count definition, diagonal identification and offset."
+        },
+        "dependencies": "The Lean target imports Mathlib for finite indexing, cardinalities and integer arithmetic. The separate fixed proof uses the same literal square count.",
+        "domains": "Natural numbers index the sequence, finite types index the rows and columns and entries, and integers carry the block differences and recurrence.",
+        "evidence": {
+          "audit_sha256": "8ab0bf5a7879b5cfac5808909566acd9b94c7d3721e9db50c74f24720ff1ce8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "337a6fefba8321f4ab9fe9054ed03ad63d0f44570a98cc62603731835668d9a8"
+        },
+        "nonvacuity": "The first window is in the source sequence. The first square size admits a legal example with diagonal entries one and four and antidiagonal entries zero.",
+        "preparer": "site-publication-2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
+        "reviewer": "site-review-p7FQc3QhKDOCEshU2SMTzQBmHF9R4N2mPz2q1o0H5Sw",
+        "source_sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7",
+        "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
         "sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
     }
   }
