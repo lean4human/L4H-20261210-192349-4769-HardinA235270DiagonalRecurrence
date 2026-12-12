@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $A(n)$ count the $(n+1)\\times(n+1)$ arrays $a=(a_{r,c})$ whose entries lie in $\\{0,1,2,3,4\\}$ and whose contiguous $2\\times2$ blocks all satisfy",
+      "id": "indexed-square-count",
+      "lean_fragment": "noncomputable def hardinA235270Count (n : ℕ) : ℤ :=\n  (Nat.card {a : Fin (n + 1) × Fin (n + 1) → Fin 5 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|(a_{r,c}+a_{r+1,c+1})-(a_{r,c+1}+a_{r+1,c})\\bigr|=5\n\\qquad(1\\le r,c\\le n).\n$$",
+      "id": "all-contiguous-blocks",
+      "lean_fragment": "    ∀ (r c : Fin n),\n      Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) +\n        ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 5} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns are indexed, and each array is counted individually. The block condition and the signed recurrence use integer arithmetic. The first full recurrence window uses $A(1),\\ldots,A(12)$.",
+      "id": "positive-index-window",
+      "lean_fragment": "/-- OEIS A235270, revision 7, FORMULA, with the first window at indices 1 through 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 1$?\n\n$$\n\\begin{aligned}\nA(n+11) &= A(n+10)+23A(n+9)-23A(n+8)\\\\\n        &\\quad -200A(n+7)+200A(n+6)+820A(n+5)-820A(n+4)\\\\\n        &\\quad -1584A(n+3)+1584A(n+2)+1152A(n+1)-1152A(n).\n\\end{aligned}\n$$",
+      "id": "signed-eleven-lag-identity",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    hardinA235270Count (n + 11) =\n      hardinA235270Count (n + 10) + 23 * hardinA235270Count (n + 9)\n        - 23 * hardinA235270Count (n + 8) - 200 * hardinA235270Count (n + 7)\n        + 200 * hardinA235270Count (n + 6) + 820 * hardinA235270Count (n + 5)\n        - 820 * hardinA235270Count (n + 4) - 1584 * hardinA235270Count (n + 3)\n        + 1584 * hardinA235270Count (n + 2) + 1152 * hardinA235270Count (n + 1)\n        - 1152 * hardinA235270Count n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes each indexed square count by its entry range and local stress, and places the signed equation at every positive base index.",
+      "credit": "R. H. Hardin is credited for the OEIS entry. The archived seventh revision labels the recurrence empirical. TrureTuring contributors supplied a later formal proof of the signed identity.",
+      "motivation": "The square counts form the main diagonal of Hardin’s rectangular array table. A single signed recurrence lets the first eleven counts determine all subsequent values.",
+      "statement": "For each positive integer $n$, let $A(n)$ count the $(n+1)\\times(n+1)$ arrays $a=(a_{r,c})$ whose entries lie in $\\{0,1,2,3,4\\}$ and whose contiguous $2\\times2$ blocks all satisfy\n\n$$\n\\bigl|(a_{r,c}+a_{r+1,c+1})-(a_{r,c+1}+a_{r+1,c})\\bigr|=5\n\\qquad(1\\le r,c\\le n).\n$$\n\nDoes the following recurrence hold for every integer $n\\ge 1$?\n\n$$\n\\begin{aligned}\nA(n+11) &= A(n+10)+23A(n+9)-23A(n+8)\\\\\n        &\\quad -200A(n+7)+200A(n+6)+820A(n+5)-820A(n+4)\\\\\n        &\\quad -1584A(n+3)+1584A(n+2)+1152A(n+1)-1152A(n).\n\\end{aligned}\n$$",
+      "title": "Hardin’s order-11 recurrence conjecture for OEIS A235270"
+    },
+    "zh": {
+      "contribution": "题目用取值范围和每个相邻子块的应力定义带指标的方阵计数，并对每个正基准指标规定完整的带符号等式。",
+      "credit": "原 OEIS 条目署名 R. H. Hardin，存档第七版将递推标为经验所得。TrureTuring 贡献者随后给出了这条带符号等式的形式化证明。",
+      "motivation": "这组方阵计数构成 Hardin 的矩形计数表的主对角线。一条带符号的递推可由前十一项确定后续各项。",
+      "statement": "对每个正整数 $n$，令 $A(n)$ 为满足以下条件的 $(n+1)\\times(n+1)$ 方阵 $a=(a_{r,c})$ 的个数。每个元素都属于 $\\{0,1,2,3,4\\}$，且每个相邻的 $2\\times2$ 子块都满足\n\n$$\n\\bigl|(a_{r,c}+a_{r+1,c+1})-(a_{r,c+1}+a_{r+1,c})\\bigr|=5\n\\qquad(1\\le r,c\\le n).\n$$\n\n以下递推式是否对每个整数 $n\\ge 1$ 都成立？\n\n$$\n\\begin{aligned}\nA(n+11) &= A(n+10)+23A(n+9)-23A(n+8)\\\\\n        &\\quad -200A(n+7)+200A(n+6)+820A(n+5)-820A(n+4)\\\\\n        &\\quad -1584A(n+3)+1584A(n+2)+1152A(n+1)-1152A(n).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于 OEIS A235270 方阵计数的十一阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192349-4769-HardinA235270DiagonalRecurrence",
+  "review_scope": {
+    "boundary_cases": "The minimum base index is one. The next eleven indices complete the first window, ending at index twelve.",
+    "correspondence": {
+      "conclusion": "The square count eleven steps after each base index equals the signed linear combination of the preceding eleven counts given in the original formula.",
+      "correspondence": "The two coordinates index the same sized square, and integer absolute value captures the stated stress for all adjacent blocks. Moving the source left-hand argument eleven steps gives the frozen equality.",
+      "definitions": "Each square is a function on two equal coordinate sets with values from zero through four. The cardinality counts the functions satisfying the local block condition.",
+      "hypotheses": "Both block coordinates range over all admissible upper-left positions. Positive base indices delimit the recurrence.",
+      "reviewer": "site-review-p7FQc3QhKDOCEshU2SMTzQBmHF9R4N2mPz2q1o0H5Sw",
+      "scope": "The statement covers the square diagonal at every positive base index. The common-axis recurrence is a separate empirical claim cited for the computation history.",
+      "source_statement": "Review the sole empirical formula in Hardin’s OEIS entry A235270, together with its square count definition, diagonal identification and offset."
+    },
+    "dependencies": "The Lean target imports Mathlib for finite indexing, cardinalities and integer arithmetic. The separate fixed proof uses the same literal square count.",
+    "domains": "Natural numbers index the sequence, finite types index the rows and columns and entries, and integers carry the block differences and recurrence.",
+    "nonvacuity": "The first window is in the source sequence. The first square size admits a legal example with diagonal entries one and four and antidiagonal entries zero.",
+    "preparer": "site-publication-2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
+    "reviewer": "site-review-p7FQc3QhKDOCEshU2SMTzQBmHF9R4N2mPz2q1o0H5Sw",
+    "source_sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7",
+    "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "R. H. Hardin, The On-Line Encyclopedia of Integer Sequences, A235270. The entry is dated January 5, 2014. In archived revision seven of June 18, 2022, lines 4 through 6 give the square count, identify it as the diagonal of A235280, and state the sole formula marked empirical. Line 14 records the OEIS offset as one and one, with the sequence starting at one. Line 15 credits Hardin. A235280 records the assumption used to compute the formula.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited on the entry dated January 5, 2014. Revision seven of June 18, 2022 records the recurrence as empirical. The first appearance of the formula remains unverified. TrureTuring contributors later proved the signed recurrence for the indexed square counts at every positive base index.",
+    "revision": "2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
+    "sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7"
+  },
+  "source_digest": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7",
+  "sources": {
+    "README.md": {
+      "sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The integer count of indexed squares in OEIS A235270. -/\nnoncomputable def hardinA235270Count (n : ℕ) : ℤ :=\n  (Nat.card {a : Fin (n + 1) × Fin (n + 1) → Fin 5 //\n    ∀ (r c : Fin n),\n      Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) +\n        ((a (r.succ, c.succ)).val : ℤ) -\n        (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 5} : ℤ)\n\n/-- OEIS A235270, revision 7, FORMULA, with the first window at indices 1 through 12. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    hardinA235270Count (n + 11) =\n      hardinA235270Count (n + 10) + 23 * hardinA235270Count (n + 9)\n        - 23 * hardinA235270Count (n + 8) - 200 * hardinA235270Count (n + 7)\n        + 200 * hardinA235270Count (n + 6) + 820 * hardinA235270Count (n + 5)\n        - 820 * hardinA235270Count (n + 4) - 1584 * hardinA235270Count (n + 3)\n        + 1584 * hardinA235270Count (n + 2) + 1152 * hardinA235270Count (n + 1)\n        - 1152 * hardinA235270Count n\n",
+    "state": "preparing",
+    "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
+  },
+  "target_id": "proposition"
+}
