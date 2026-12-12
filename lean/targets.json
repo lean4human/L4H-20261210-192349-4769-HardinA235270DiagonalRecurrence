@@ -28,11 +28,11 @@
         "authors": [
           "R. H. Hardin"
         ],
-        "locator": "OEIS A235270, FORMULA (%F), the sole line beginning “Empirical: a(n) = a(n-1) +23*a(n-2)”. NAME (%N) defines the squares, COMMENTS (%C) identifies the diagonal of A235280, and OFFSET (%O) is 1,1. In archived revision 7 these are lines 6, 4, 5 and 14, respectively.",
+        "locator": "R. H. Hardin, The On-Line Encyclopedia of Integer Sequences, A235270. The entry is dated January 5, 2014. In archived revision seven of June 18, 2022, lines 4 through 6 give the square count, identify it as the diagonal of A235280, and state the sole formula marked empirical. Line 14 records the OEIS offset as one and one, with the sequence starting at one. Line 15 credits Hardin. A235280 records the assumption used to compute the formula.",
         "path": "README.md",
-        "prior_credit": "The entry credits R. H. Hardin and is dated 5 January 2014. Revision 7 of 18 June 2022 records the recurrence as empirical. Its first publication date remains unverified. At TrureTuring commit 5f1bb01d92f79c036c93b564d2a7931573620ef4, a235270_order11 proves the signed recurrence for the literal square count at every positive base index.",
-        "revision": "8598a4baa284b84d351c105aed258afe38c3f8ef",
-        "sha256": "79d38a91cf5a273c1b80542479e9c720e4e33c620708ff98c079fd2b95c69f5c"
+        "prior_credit": "R. H. Hardin is credited on the entry dated January 5, 2014. Revision seven of June 18, 2022 records the recurrence as empirical. The first appearance of the formula remains unverified. TrureTuring contributors later proved the signed recurrence for the indexed square counts at every positive base index.",
+        "revision": "2fd33ca7f86e7115ad23156c650b1faaaa7958e5",
+        "sha256": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7"
       },
       "state": "preparing",
       "target_digest": "bec060dc7b8da58b058d55b600f3620ee5787fe0af3a6145324ec36923ae3e6c"
