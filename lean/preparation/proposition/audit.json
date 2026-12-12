@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the coordinate sets each have size two, yielding the first square size in the source sequence.",
+      "clause": "indexed-square-count",
+      "conclusion": "The integer value is the cardinality of the subtype of legal indexed squares.",
+      "definitions": "The two coordinate sets have the same size, one greater than the index. The entry type has exactly the values zero through four.",
+      "dependencies": "Mathlib finite types and natural cardinality supply the enumeration semantics. The integer cast preserves each cardinality.",
+      "hypotheses": "A function is counted precisely when it satisfies the contiguous block condition stated in the subtype.",
+      "nonvacuity": "The finite function type makes the count well defined. At index one a square with diagonal entries one and four and other entries zero satisfies the condition.",
+      "quantifiers": "For each positive base index the count ranges over all functions from the two finite coordinate sets to the five entry values.",
+      "scope_and_credit": "Hardin defines indexed square arrays in the sequence name. Distinct indexed arrays have separate contributions to the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based upper-left positions run through one less than the index. The final successor reaches the last row or column.",
+      "clause": "all-contiguous-blocks",
+      "conclusion": "The integer difference of the diagonal and antidiagonal sums has natural absolute value five.",
+      "definitions": "The four corner entries use the current indices and their successors. The two opposite corners in each sum form the two diagonals.",
+      "dependencies": "The entries are promoted to integers before either sum or subtraction. Natural absolute value records the magnitude of the signed difference.",
+      "hypotheses": "The subtype imposes the block equality for both independently varying coordinates throughout the square.",
+      "nonvacuity": "At index one there is a block to check. Every positive index has at least one admissible upper-left position.",
+      "quantifiers": "For each counted array, both upper-left block coordinates vary independently through the indices admitting a successor.",
+      "scope_and_credit": "The contiguous block criterion expands Hardin’s sequence definition. Its absolute value permits either sign of the stress.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest allowed base, the right-hand side uses indices one through eleven and the left-hand side has index twelve.",
+      "clause": "positive-index-window",
+      "conclusion": "The complete windows start with the value at index one and end eleven index steps later at index twelve.",
+      "definitions": "The source offset starts the sequence at index one. The base index is the smallest argument in a full recurrence window.",
+      "dependencies": "The lower bound follows from the sequence offset and the last lag of eleven in Hardin’s formula.",
+      "hypotheses": "The recurrence has the single base-index lower bound. The block criterion remains part of the array count.",
+      "nonvacuity": "The bound includes index one and every larger natural number, so the equality is required on infinitely many windows.",
+      "quantifiers": "The recurrence ranges over natural base indices subject to the lower bound one, which represents exactly the positive integers.",
+      "scope_and_credit": "The source offset fixes the scope of Hardin’s conjecture. The rectangular recurrence is credited as context for the empirical computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shifting the source left index down by eleven gives first left index twelve and the last right-hand index one.",
+      "clause": "signed-eleven-lag-identity",
+      "conclusion": "The new count is expressed as the sum of the preceding eleven counts with exactly the signed coefficients of the original empirical formula.",
+      "definitions": "Each term is an integer cardinality of an indexed square, with both dimensions varying together as the argument shifts.",
+      "dependencies": "The target uses integer arithmetic to retain every negative coefficient and the literal cardinality to retain the original sequence.",
+      "hypotheses": "The integer equality requires the base index to be positive. The earlier common-axis assumption is part of the source’s computation history.",
+      "nonvacuity": "The left-hand side is the count of an actual square size for each allowed index. All eleven earlier values belong to the named sequence.",
+      "quantifiers": "The integer equality is asserted for every positive base index, including the first complete window.",
+      "scope_and_credit": "Hardin’s empirical formula supplies the proposition. The TrureTuring theorem proves that proposition on every positive base index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "337a6fefba8321f4ab9fe9054ed03ad63d0f44570a98cc62603731835668d9a8",
+  "repository": "lean4human/L4H-20261210-192349-4769-HardinA235270DiagonalRecurrence",
+  "reviewer_operation": "site-review-p7FQc3QhKDOCEshU2SMTzQBmHF9R4N2mPz2q1o0H5Sw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived entry gives one empirical formula, with a count definition, an offset and a diagonal identification. The counted square type and local block condition cover the entire definition. The positive base bound covers all complete windows. The signed equation preserves each coefficient and shift of the empirical formula. The related table supplies context for the empirical computation and its other questions have distinct source coordinates.",
+  "source_digest": "af536fc22a79688eb686c8589b684d946527f87ad77da49845c131327437abf7",
+  "target_id": "proposition"
+}
